@@ -2,7 +2,7 @@
 
 # Hola, soy Agustín 👋
 
-### Full-Stack Developer · Software & Infrastructure Architect
+### Full-Stack Developer · Java & PHP Developer · Infrastructure & DevOps
 
 [![Typing SVG](https://readme-typing-svg.herokuapp.com?font=Fira+Code&pause=1000&color=20C20E&center=true&vCenter=true&width=520&lines=Full-Stack+%26+Infrastructure+Architect;Code+%C2%B7+Architecture+%C2%B7+High+Availability;PHP+%7C+JS%2FTS+%7C+Docker+%7C+Proxmox)](https://git.io/typing-svg)
 
