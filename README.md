@@ -1,12 +1,14 @@
 <div align="center">
 
-# Hola, soy Agustín 👋
+# Hi, I'm Agustín 👋
 
-### Full-Stack Developer · Java & PHP Developer · Infrastructure & DevOps
+### Java & PHP Developer · Infrastructure & DevOps
 
-[![Typing SVG](https://readme-typing-svg.herokuapp.com?font=Fira+Code&pause=1000&color=20C20E&center=true&vCenter=true&width=520&lines=Full-Stack+%26+Infrastructure+Architect;Code+%C2%B7+Architecture+%C2%B7+High+Availability;PHP+%7C+JS%2FTS+%7C+Docker+%7C+Proxmox)](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.herokuapp.com?font=Fira+Code&pause=1000&color=20C20E&center=true&vCenter=true&width=520&lines=Backend+%26+Infrastructure+Engineer;Java+%C2%B7+Spring+Boot+%C2%B7+PHP+%C2%B7+Laravel;Proxmox+HA+%7C+Linux+%7C+Docker+%7C+CI%2FCD)](https://git.io/typing-svg)
 
-**Diseño, construyo y opero** productos end-to-end: del código a la infraestructura crítica en alta disponibilidad.
+**I build and run** web products end-to-end: from backend code to the high-availability infrastructure it runs on.
+
+📍 Almería, Spain · 🇩🇪 Open to Backend / DevOps / Infrastructure roles in **Berlin from summer 2027**
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/agustin-rubi-hernandez)
 [![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:agusrubher@gmail.com)
@@ -15,87 +17,103 @@
 
 ---
 
-## Sobre mí
+## About me
 
-Desarrollador web full-stack con mentalidad de **ownership**: no me limito a entregar features. Participo en el **diseño funcional**, la **arquitectura del producto** y el **despliegue** sobre infraestructuras resilientes.
+Full-stack developer with an **ownership mindset**. I don't just ship features: I take part in **functional design**, **architecture** and **deployment** on resilient infrastructure.
 
-Mi valor está en conectar tres capas que suelen vivir en silos:
+I like connecting three layers that usually live in silos:
 
-- **Software Engineering** — aplicaciones web robustas y mantenibles  
-- **Architecture** — decisiones de producto alineadas con escalabilidad y fiabilidad  
-- **DevOps / SRE / SysAdmin** — operación real de sistemas en producción con HA  
+- **Software Engineering**: robust, maintainable web applications (Java / Spring Boot, PHP / Laravel)
+- **Architecture**: technical decisions aligned with scalability and reliability
+- **DevOps / SysAdmin**: running real production systems with high availability
 
-Creo que un buen sistema no termina en el merge: termina cuando aguanta fallos, se recupera solo y el equipo puede dormir tranquilo.
+A good system doesn't end at the merge: it ends when it survives failures, recovers on its own and the team can sleep well.
+
+🌱 **Currently learning:** AWS (Solutions Architect Associate), Kubernetes, German (aiming for B1)
 
 ---
 
-## Featured Infrastructure Architecture
+## Featured: High-Availability Infrastructure
 
-Diseñé, aprovisioné y configuré **de cero** un clúster de servidores propios para migrar la infraestructura corporativa de la empresa a un entorno de **alta disponibilidad**.
+Designed, provisioned and configured **from scratch** a 3-site cluster of company-owned servers to migrate the corporate infrastructure to a **high-availability** environment.
 
-### Stack de producción
+### Production stack
 
-| Capa | Tecnología | Rol |
+| Layer | Technology | Role |
 |------|------------|-----|
-| Virtualización & HA | **Proxmox VE** + Proxmox HA Cluster | Hypervisor y failover de VMs |
-| Bases de datos | **MariaDB Galera Cluster** | Replicación síncrona multi-nodo |
-| Balanceo & failover | **HAProxy** + **Keepalived** | Load balancing + VIP / Floating IP |
-| Código & sync | **Gitea** + **Syncthing** + pipelines | Repos, sincronización y automatización |
-| Redes & seguridad | **WireGuard** / **OpenVPN** | VPN corporativa interna |
+| Virtualization & HA | **Proxmox VE** HA Cluster + **Proxmox Backup Server** | Hypervisor, VM failover and backups |
+| Databases | **MariaDB Galera Cluster** (3 nodes) | Synchronous multi-node replication |
+| Load balancing & failover | **HAProxy** + **Keepalived** | Load balancing + virtual / floating IPs |
+| Code & sync | **Gitea** + **Syncthing** + pipelines | Repos, sync and automation |
+| Network & security | **WireGuard** site-to-site VPN, VLANs, 2x 10GbE per server | Encrypted inter-site connectivity |
 
-### Topología (producción)
+### Topology (production)
 
 ```mermaid
 flowchart TB
-  subgraph Edge["Entrada / Failover"]
+  subgraph Edge["Entry / Failover"]
     VIP["Virtual IP<br/>Keepalived"]
     LB["HAProxy<br/>Load Balancer"]
     VIP --> LB
   end
 
   subgraph Compute["Proxmox VE HA Cluster"]
-    N1["Nodo 1"]
-    N2["Nodo 2"]
-    N3["Nodo 3"]
+    N1["Node 1"]
+    N2["Node 2"]
+    N3["Node 3"]
   end
 
-  subgraph Data["Datos"]
-    GALERA["MariaDB Galera Cluster<br/>replicación síncrona"]
+  subgraph Data["Data"]
+    GALERA["MariaDB Galera Cluster<br/>synchronous replication"]
+    PBS["Proxmox Backup Server"]
   end
 
-  subgraph Platform["Plataforma"]
+  subgraph Platform["Platform"]
     GITEA["Gitea"]
     SYNC["Syncthing"]
     PIPE["Pipelines"]
   end
 
-  subgraph Network["Acceso seguro"]
-    VPN["WireGuard / OpenVPN"]
+  subgraph Network["Secure access"]
+    VPN["WireGuard site-to-site VPN"]
   end
 
-  Clients["Clientes / Usuarios"] --> VIP
+  Clients["Clients / Users"] --> VIP
   VPN --> VIP
   LB --> N1
   LB --> N2
   LB --> N3
   N1 & N2 & N3 --> GALERA
+  N1 & N2 & N3 --> PBS
   N1 & N2 & N3 --> GITEA
   GITEA --> SYNC
   PIPE --> N1 & N2 & N3
 ```
 
-**Outcome:** infraestructura propia, control total del stack y capacidad de absorber fallos de nodo sin downtime de servicio.
+**Outcome:** company-owned infrastructure, full control of the stack and the ability to survive node failures without service downtime.
+
+---
+
+## Featured projects
+
+| Project | Stack | What it shows |
+|---------|-------|---------------|
+| [API REST with Spring Boot](https://github.com/AgustinRH/API-REST-de-Spring-Boot) | Java 21, Spring Boot 3, JPA, MariaDB, Docker, Swagger | Medical appointments REST API with layered architecture |
+| [Simple Laravel CMS](https://github.com/AgustinRH/simple-laravel-cms) | Laravel, Breeze, Eloquent, Blade | Blog/CMS with authentication and user roles |
+| [CI/CD with Flask](https://github.com/AgustinRH/ci-cd-flask) | Python, Flask, CI/CD | Automated testing and deployment pipeline |
+| [FestivAll](https://github.com/AgustinRH/FestivAll) | Web | Final degree project |
+| [SSL guide with Win-ACME](https://github.com/AgustinRH/guia-ssl-win-acme) | Let's Encrypt, XAMPP | Step-by-step HTTPS setup guide |
 
 ---
 
 ## Tech Stack
 
 ### Backend
+![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
 ![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
 ![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 ![NestJS](https://img.shields.io/badge/NestJS-E0234E?style=for-the-badge&logo=nestjs&logoColor=white)
 
 ### Frontend
@@ -103,23 +121,23 @@ flowchart TB
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![Angular](https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white)
+![Vue.js](https://img.shields.io/badge/Vue.js-4FC08D?style=for-the-badge&logo=vuedotjs&logoColor=white)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
 
-### DevOps / Infraestructura
+### DevOps / Infrastructure
+![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
 ![Proxmox](https://img.shields.io/badge/Proxmox-E57000?style=for-the-badge&logo=proxmox&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![HAProxy](https://img.shields.io/badge/HAProxy-1E54A4?style=for-the-badge&logo=haproxy&logoColor=white)
 ![Keepalived](https://img.shields.io/badge/Keepalived-2C3E50?style=for-the-badge&logo=linux&logoColor=white)
 ![Gitea](https://img.shields.io/badge/Gitea-609926?style=for-the-badge&logo=gitea&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
 
-### Redes / Bases de datos
+### Networking / Databases
 ![MariaDB](https://img.shields.io/badge/MariaDB-003545?style=for-the-badge&logo=mariadb&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 ![Galera](https://img.shields.io/badge/Galera_Cluster-00ADEF?style=for-the-badge&logo=mariadb&logoColor=white)
 ![WireGuard](https://img.shields.io/badge/WireGuard-88171A?style=for-the-badge&logo=wireguard&logoColor=white)
-![OpenVPN](https://img.shields.io/badge/OpenVPN-EA7E20?style=for-the-badge&logo=openvpn&logoColor=white)
 ![Syncthing](https://img.shields.io/badge/Syncthing-1464F4?style=for-the-badge&logo=syncthing&logoColor=white)
 
 ---
@@ -133,9 +151,9 @@ flowchart TB
 
 ---
 
-## Contacto
+## Contact
 
-¿Hablamos de arquitectura, HA o productos full-stack?
+Want to talk about backend, high availability or infrastructure?
 
 <p align="center">
   <a href="https://linkedin.com/in/agustin-rubi-hernandez" target="_blank">
