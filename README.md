@@ -37,6 +37,8 @@ A good system doesn't end at the merge: it ends when it survives failures, recov
 
 Designed, provisioned and configured **from scratch** a 3-site cluster of company-owned servers to migrate the corporate infrastructure to a **high-availability** environment.
 
+📂 **Full write-up, design decisions, failure scenarios and sanitized example configs:** [proxmox-ha-lab](https://github.com/AgustinRH/proxmox-ha-lab)
+
 ### Production stack
 
 | Layer | Technology | Role |
@@ -98,7 +100,8 @@ flowchart TB
 
 | Project | Stack | What it shows |
 |---------|-------|---------------|
-| [DishToday](https://github.com/AgustinRH/app-recetas) · [live](https://dishtoday.eu) | NestJS, TypeORM, PostgreSQL, Flutter, Firebase Auth, Docker | Production app that matches your pantry against 500+ recipes, with shopping list, weekly planner and admin panel |
+| [Proxmox HA Lab](https://github.com/AgustinRH/proxmox-ha-lab) | Proxmox VE, PBS, MariaDB Galera, HAProxy, Keepalived, WireGuard | Anonymized docs and example configs of the 3-site HA cluster I run in production: architecture, failover, backups and runbook |
+| [DishToday](https://github.com/AgustinRH/dishtoday) · [live](https://dishtoday.eu) | NestJS, TypeORM, PostgreSQL, Flutter, Firebase Auth, Docker | Production app that matches your pantry against 500+ recipes, with shopping list, weekly planner and admin panel |
 | [FestivAll](https://github.com/AgustinRH/FestivAll) · [live](https://festivall.club) | Angular 19, NestJS 11, MariaDB, Stripe, Docker, k6 | Final degree project: full-stack event ticketing platform with payments, QR/PDF tickets and admin panel |
 | [API REST with Spring Boot](https://github.com/AgustinRH/API-REST-de-Spring-Boot) | Java 21, Spring Boot 3, JPA, MariaDB, Docker, Swagger | Medical appointments REST API with layered architecture |
 | [CI/CD with Flask](https://github.com/AgustinRH/ci-cd-flask) | Python, Flask, GitHub Actions | Automated testing and deployment pipeline |
