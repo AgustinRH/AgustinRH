@@ -4,7 +4,7 @@
 
 ### Java & PHP Developer · Infrastructure & DevOps
 
-[![Typing SVG](https://readme-typing-svg.herokuapp.com?font=Fira+Code&pause=1000&color=20C20E&center=true&vCenter=true&width=520&lines=Backend+%26+Infrastructure+Engineer;Java+%C2%B7+Spring+Boot+%C2%B7+PHP+%C2%B7+Laravel;Proxmox+HA+%7C+Linux+%7C+Docker+%7C+CI%2FCD)](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.herokuapp.com?font=Fira+Code&pause=1000&color=20C20E&center=true&vCenter=true&width=650&lines=Java+%26+PHP+Developer;Infrastructure+%26+DevOps;Proxmox+HA+%C2%B7+Linux+%C2%B7+Docker+%C2%B7+AWS+%28in+progress%29)](https://git.io/typing-svg)
 
 **I build and run** web products end-to-end: from backend code to the high-availability infrastructure it runs on.
 
