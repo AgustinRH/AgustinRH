@@ -101,9 +101,10 @@ flowchart TB
 | Project | Stack | What it shows |
 |---------|-------|---------------|
 | [Proxmox HA Lab](https://github.com/AgustinRH/proxmox-ha-lab) | Proxmox VE, PBS, MariaDB Galera, HAProxy, Keepalived, WireGuard | Anonymized docs and example configs of the 3-site HA cluster I run in production: architecture, failover, backups and runbook |
+| [HookRelay](https://github.com/AgustinRH/hookrelay) · [live](https://hookrelay.agustinrh.me) · [Swagger](https://hookrelay.agustinrh.me/swagger-ui.html) | Java 21, Spring Boot, PostgreSQL, RabbitMQ, Kubernetes, Prometheus | Reliable webhook delivery engine with transactional outbox, HMAC-SHA256 signing, idempotency, backoff retries, circuit breakers and DLQ replay |
+| [Kivoo](https://github.com/AgustinRH/kivoo) · [live](https://kivoo.pro) | Next.js, TypeScript, Prisma, PostgreSQL, Stripe webhooks, Docker | Multi-tenant booking software with a public page per business, weekly agenda, and deposits confirmed only by signed Stripe webhooks |
 | [DishToday](https://github.com/AgustinRH/dishtoday) · [live](https://dishtoday.eu) | NestJS, TypeORM, PostgreSQL, Flutter, Firebase Auth, Docker | Production app that matches your pantry against 500+ recipes, with shopping list, weekly planner and admin panel |
 | [FestivAll](https://github.com/AgustinRH/FestivAll) · [live](https://festivall.club) | Angular 19, NestJS 11, MariaDB, Stripe, Docker, k6 | Final degree project: full-stack event ticketing platform with payments, QR/PDF tickets and admin panel |
-| [API REST with Spring Boot](https://github.com/AgustinRH/API-REST-de-Spring-Boot) | Java 21, Spring Boot 3, JPA, MariaDB, Docker, Swagger | Medical appointments REST API with layered architecture |
 | [CI/CD with Flask](https://github.com/AgustinRH/ci-cd-flask) | Python, Flask, GitHub Actions | Automated testing and deployment pipeline |
 | [Middle-earth REST API](https://github.com/AgustinRH/API-REST-sobre-la-Tierra-Media-del-universo-Tolkien) | Laravel 11, PHP, Eloquent | REST API for heroes, creatures, kingdoms and artefacts |
 | [Simple Laravel CMS](https://github.com/AgustinRH/simple-laravel-cms) | Laravel, Breeze, Eloquent, Blade | Blog/CMS with authentication and user roles |
@@ -134,6 +135,7 @@ flowchart TB
 ![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
 ![Proxmox](https://img.shields.io/badge/Proxmox-E57000?style=for-the-badge&logo=proxmox&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
 ![HAProxy](https://img.shields.io/badge/HAProxy-1E54A4?style=for-the-badge&logo=haproxy&logoColor=white)
 ![Keepalived](https://img.shields.io/badge/Keepalived-2C3E50?style=for-the-badge&logo=linux&logoColor=white)
 ![Gitea](https://img.shields.io/badge/Gitea-609926?style=for-the-badge&logo=gitea&logoColor=white)
@@ -142,6 +144,7 @@ flowchart TB
 ### Networking / Databases
 ![MariaDB](https://img.shields.io/badge/MariaDB-003545?style=for-the-badge&logo=mariadb&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![RabbitMQ](https://img.shields.io/badge/RabbitMQ-FF6600?style=for-the-badge&logo=rabbitmq&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 ![Galera](https://img.shields.io/badge/Galera_Cluster-00ADEF?style=for-the-badge&logo=mariadb&logoColor=white)
 ![WireGuard](https://img.shields.io/badge/WireGuard-88171A?style=for-the-badge&logo=wireguard&logoColor=white)
